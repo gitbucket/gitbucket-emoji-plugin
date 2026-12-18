@@ -1,4 +1,5 @@
 import gitbucket.core.controller.Context
+import gitbucket.core.model.Profile.profile.blockingApi._
 import gitbucket.core.plugin._
 import gitbucket.core.service.RepositoryService.RepositoryInfo
 import gitbucket.emoji.EmojiUtil
@@ -18,8 +19,14 @@ class Plugin extends gitbucket.core.plugin.Plugin {
     new Version("4.5.0"),
     new Version("4.5.1"),
     new Version("4.5.2"),
-    new Version("4.6.0")
+    new Version("4.6.0"),
+    new Version("4.7.0")
   )
+
+  // The plugin keeps no data by user name, so there is nothing to do when an account is renamed
+  override val accountHooks = Seq(new AccountHookV2 {
+    override def renamed(accountId: Long, oldUserName: String, newUserName: String)(implicit session: Session): Unit = ()
+  })
 
   override val assetsMappings = Seq("/emoji" -> "/gitbucket/emoji/assets")
 
