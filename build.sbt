@@ -1,8 +1,10 @@
 organization := "io.github.gitbucket"
 name := "gitbucket-emoji-plugin"
-version := "4.6.0"
+version := "4.7.0"
 scalaVersion := "2.13.18"
-gitbucketVersion := "4.48.0"
+gitbucketVersion := "4.49.0"
+
+libraryDependencies += "org.scalatest" %% "scalatest-funsuite" % "3.2.20" % Test
 
 val donwloadImagesKey = TaskKey[Unit]("downloadImages")
 
